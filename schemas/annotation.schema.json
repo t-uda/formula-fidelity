@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formula-fidelity.dev/schemas/annotation.schema.json",
+  "title": "Fides output annotation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["run_id", "annotator_id", "K", "G", "M", "C", "g_labels", "m_labels"],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "annotator_id": { "type": "string", "minLength": 1 },
+    "K": { "type": "boolean" },
+    "G": { "type": "boolean" },
+    "M": { "type": "boolean" },
+    "C": { "type": "boolean" },
+    "g_labels": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["G.assert", "G.reject", "G.sentinel", "G.try_fallback", "G.range_recheck"] }
+    },
+    "m_labels": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "enum": ["M.clip", "M.epsilon", "M.regularize", "M.pseudoinverse", "M.project", "M.renormalize", "M.symmetrize", "M.absolute_value", "M.alternate_solver"] }
+    },
+    "notes": { "type": "string" },
+    "adjudication_status": { "enum": ["independent", "adjudicated"] }
+  }
+}

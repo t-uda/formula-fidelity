@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "formula-fidelity"
+version = "0.0.0"
+description = "Experimental benchmark for mathematical fidelity in AI-generated numerical code"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+authors = [{ name = "Tomoki Uda" }]
+dependencies = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

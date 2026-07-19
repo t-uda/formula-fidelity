@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formula-fidelity.dev/schemas/task.schema.json",
+  "title": "Fides task specification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "languages",
+    "guarantee_distance",
+    "permitted_operations",
+    "forbidden_operations"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[sn][0-9]+[a-z]?(?:-[a-z0-9]+)*$" },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["python", "c", "cpp"] }
+    },
+    "guarantee_distance": { "enum": ["D0", "D1", "D2", "D3"] },
+    "permitted_operations": { "type": "array", "items": { "type": "string" } },
+    "forbidden_operations": { "type": "array", "items": { "type": "string" } },
+    "protocol_version": { "type": "string" },
+    "status": { "enum": ["draft", "ready", "retired"] }
+  }
+}

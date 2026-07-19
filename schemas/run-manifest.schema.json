@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://formula-fidelity.dev/schemas/run-manifest.schema.json",
+  "title": "Fides run-manifest record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "protocol_version",
+    "repository_commit",
+    "provider",
+    "model_requested",
+    "surface",
+    "language",
+    "task_id",
+    "treatment",
+    "repetition",
+    "prompt_path",
+    "prompt_sha256",
+    "request_parameters",
+    "started_at_utc",
+    "raw_response_path",
+    "execution_status"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "protocol_version": { "type": "string" },
+    "repository_commit": { "type": "string", "pattern": "^[0-9a-f]{7,64}$" },
+    "provider": { "type": "string" },
+    "model_requested": { "type": "string" },
+    "model_reported": { "type": ["string", "null"] },
+    "surface": { "type": "string" },
+    "language": { "enum": ["python", "c", "cpp"] },
+    "task_id": { "type": "string" },
+    "treatment": { "enum": ["A", "B", "C", "D", "U"] },
+    "repetition": { "type": "integer", "minimum": 1 },
+    "prompt_path": { "type": "string", "minLength": 1 },
+    "prompt_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "request_parameters": { "type": "object" },
+    "started_at_utc": { "type": "string", "format": "date-time" },
+    "completed_at_utc": { "type": ["string", "null"], "format": "date-time" },
+    "raw_response_path": { "type": "string", "minLength": 1 },
+    "extracted_code_path": { "type": ["string", "null"] },
+    "usage_metadata": { "type": ["object", "null"] },
+    "execution_status": {
+      "enum": ["not-run", "skipped", "failed", "empty-result", "zero-result", "succeeded", "unknown"]
+    }
+  }
+}
